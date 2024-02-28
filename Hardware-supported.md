@@ -1,3 +1,5 @@
+# Hardware supported
+
 Marlin-DE200/Marlin-DiscoEasy200 has been configured to support 
 all Dagoma versions of the DiscoEasy200 including:
 
