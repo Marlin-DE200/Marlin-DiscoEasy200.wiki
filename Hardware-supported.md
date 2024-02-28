@@ -1,4 +1,4 @@
-# Hardware supported
+## Dagoma standard options
 
 Marlin-DE200/Marlin-DiscoEasy200 has been configured to support 
 all Dagoma versions of the DiscoEasy200 including:
@@ -16,6 +16,8 @@ were Dagoma's own settings as defined in
 [the Marlin-by-Dagoma repo](https://github.com/dagoma3d/Marlin-By-Dagoma/tree/master/LinuxAddons/Dagoma/conf/serie/E200).
 Only a few changes to these settings have been made, 
 largely in the light of real experience by the author.
+
+## Community / 3rd Party options
 
 In addition, we have added alternative configurations in each of the major
 hardware areas:
