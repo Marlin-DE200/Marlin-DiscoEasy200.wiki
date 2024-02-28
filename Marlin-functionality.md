@@ -1,4 +1,184 @@
+This page describes the major and minor ways
+that the functionality of our builds is different
+from the stock Dagoma firmware.
 
+* General bug fixes
+* Language support
+* LCD improvements
+* Probe Offset Wizard (similar to the Dagoma App offset function)
+* Linear Advance (improves the thickness of lines during changes of speed)
+* Some small speed improvements
+* More accurate Bed Levelling (and a Probe accuracy assessment)
+* Improved filament changing
+* Host action commands 
+  (allowing e.g. Octoprint to provide some functionality 
+  on DE200s without a screen that would otherwise be unavailable)
+* Support in experimental builds for:
+  * Bilinear and unified bed levelling
+  * Input shaping (to prevent "ringing" due to resonance)
+  * S-curves (another way to reduce "ringing" by having smoother changes of direction)
+  * MPC (improved hotend temperature control) and associated autotuning
+  * Junction Deviation (another way of reducing issues due to instantaneous changes of direction on sharp corners)
+  * Anti-Backlash support and associated autotuning
+  * Adaptive Smoothing (another way of reducing ringing on diagonal moves)
+
+## General
+
+Leaving aside improved functionality,
+the Dagoma version is based on Marlin 1.1.0 RC6
+(which was the best available at the time
+that the Discovery was announced)
+plus extensive Dagoma provided enhancements 
+on top to provide additional functionality
+not available in Marlin at the time.
+
+However in the interim, 
+the base Marlin code has moved on a lot, 
+both with new functionality and
+with bug fixes to existing functionality,
+particularly in functionality that was
+fairly new at the time of v1.1.0RC6
+(such as Arc support).
+
+Due to these bug fixes, 
+it is expected that print quality 
+should be substantially better in these builds.
+
+In particular, *use of Arc moves is likely to be significantly better,
+and use of ArcWelder plugins for Cura and / or Octoprint should be evaluated*.
+
+## Language support
+
+Whilst matrix builds of all options 
+are limited to the Dagoma stock languages
+(no LCD, English, French and German),
+manually triggered automated builds are available
+for all options in all the other languages supported
+as standard by Marlin.
+
+## LCD improvements
+
+Aside from being the means of accessing other new functionality,
+the primary improvement to the LCD is with the "encoder" -
+the knob that is used to navigate the menus and change settings.
+
+The direction of this knob in Dagoma builds 
+was somewhat counter intuitive -
+turning the knob clockwise was up and to the left was down -
+and in our builds this is reversed.
+It takes a little getting used to, but it is more sensible.
+
+The accuracy of the encoder has been improved - 
+values change one per step rather than 4 per step.
+
+There are also some community improvements to the status screen icons
+to provide a layer count and a countdown timer,
+that are planned to be ported in -
+however these were written for Marlin v1 and
+will require some effort to convert to work with v2.1.
+
+Some other minor changes:
+
+* Scrolling messages that are wider than the screen
+* Beep when you change the Feedrate on the status screen
+* Double click for Z moves (during idle) or Z-babysteps (whilst printing)
+* A Printer Information menu, 
+  which includes details of Dagoma options, 
+  non-Dagoma hardware,
+  and experimental functionality that the specific build supports
+
+## Probe Offset Wizard (similar to the Dagoma App offset function)
+
+From the LCD menus, you can now 
+navigate to the Probe Offset Wizard
+(`Motion` / `Z Probe Wizard`),
+and this provides functionality similar 
+to the DagomaApp print offset functionality
+("A perfect print").
+
+In other words, you put a piece of paper/card
+between the bed and the nozzle 
+and lower the head until the paper is 
+partly held against the bed by the nozzle.
+
+So now this functionality is available
+on the printer without the need to connect it to
+your computer and work out where the DagomaApp is located.
+
+## Linear Advance
+
+`Linear Advance` is a means of reducing variations in
+line width that result from changes of speed.
+
+In essence the filament needs some pressure behind it 
+to be pushed out of the small nozzle hole,
+and at the start of a line the pressure hasn't built up enough
+so the line is thinner than it should be,
+whilst at the end of the line there is still too much pressure
+and too much filament is extruded.
+
+Linear Advance pushes the filament a little more 
+at the start of a line in order that
+the line starts at full width,
+and pushes the filament a little less at the end
+in order that as the head slows you don't get too much 
+filament oozing out.
+
+Linear Advance has a single control value,
+and if this value is zero,
+then there is effectively no change to how the extruder operates.
+
+We are therefore able to enable Linear Advance as a permanent
+feature, with the control value of zero meaning that it has no
+impact until you manually change this value via the LCD menus
+or using [`M900` Gcode command](https://marlinfw.org/docs/gcode/M900.html).
+
+Once we have some real-life experience of Linear Advance,
+we will post some recommended settings.
+
+## Some small speed improvements
+
+* Faster maximum z-speed
+* Faster boot - shorter splash screen
+* Faster temperature stabilisation window
+
+## More accurate Bed Levelling (and a Probe accuracy assessment)
+
+The Linear Bed Levelling function from stock Dagoma firmware is retained
+for non-experimental builds because the stock bed seems to retain its flatness,
+the bed levelling designed to deal with height differences between the two z-screws,
+and a bed slope in the Y-direction (rather than curvature of the bed itself).
+
+However the number of points used for Linear bed levelling 
+has been increased from 4 (2x2) to 9 (3x3).
+
+The travel speeds and distances during Bed Levelling have also been optimised.
+
+In addition, a Probe Repeatability test is included 
+to measure the deviation across 10 probe tests. 
+This can be run either from the LCD menus (`Motion` / `M48 Probe Test`)
+or using the [`M48` Gcode command](https://marlinfw.org/docs/gcode/M048.html).
+A value of below 0.01mm should be acceptable.
+
+Bilinear and Unified bed levelling are also available for evaluation as experimental builds.
+
+## Improved filament changing
+
+To be written.
+
+## Host action commands 
+
+Host action commands
+  (allowing e.g. Octoprint to provide some functionality 
+  on DE200s without a screen that would otherwise be unavailable)
+## Support in experimental builds for:
+  * Bilinear and unified bed levelling
+  * Input shaping (to prevent "ringing" due to resonance)
+  * S-curves (another way to reduce "ringing" by having smoother changes of direction)
+  * MPC (improved hotend temperature control) and associated autotuning
+  * Junction Deviation (another way of reducing issues due to instantaneous changes of direction on sharp corners)
+  * Anti-Backlash support and associated autotuning
+  * Adaptive Smoothing (another way of reducing ringing on diagonal moves)
 
 
 The stock Marlin has moved on a massive amount 
@@ -145,36 +325,6 @@ we have enabled that too.
 This is unlikely to be a definitive list -
 please add to it when you spot something that is different.
 
-* 25% faster Z-feedrate when homing - 5mm/s instead of 4mm/s
-* More bed levelling points
-* Optimised bed-levelling Z speeds.
-* Bed size reduced from 205x205 to 204x204 because of a bug (centre calculated using integer arithmetic).
-* Bed-levellinbg margin increased from 10mm to 21mm because of a bug (to do with the inductive sensor position).
-* Quick home - X & Y homing are done at the same time.
-* XY Frequency limit - reduce shaking and ringing-artifacts on prints by limiting short zigzags to 10 per second.
-* Beep to warn you when you change the feedrate % by turning the knob when printing and on the status page.
-* Transmit buffer - to improve status OK responses to a USB host during USB printing.
-* Detect broken endstop
-* Firmware settings are automatically reset when new firmware is loaded or if they get corrupted.
-  (Firmware setting storage may not be compatible between versions.)
-* SD card CRC and retry is enabled
-* Encoder (knob) direction reversed because it makes more sense.
-* Encoder (knob) improved accuracy.
-* Menus return to Info screen after 20s rather than Dagoma 10s or Marlin 15s
-* Fan noise reduction (using software PWM rather than hardware PWM)
-* SD-card file list sorting enabled
-* SD card autostart - menu item + support for both `autoN.g` and `dagomaN.g`
-* Scrolling status messages (that are wider than display)
-* Temp stability time for M109 reduced from 15s to Marlin default 10s
-* M701/M702 codes for filament load/unload enabled
-* Support [Host Action Commands](https://reprap.org/wiki/G-code#Action_commands)
-  so that e.g. [Octoprint](https://docs.octoprint.org/en/master/bundledplugins/action_command_prompt.html)for
-  can provide alternative functionality for printers without LCDs.
-* Probe Offset Wizard - alternative to the Dagoma App to set the z-offset -
-  [youtube video](https://www.youtube.com/watch?v=2gRfU26aTDs)
-* M73 support so that a [matching Octoprint plugin](https://plugins.octoprint.org/plugins/m73etaoverride/) can set the % progress bar.
-* Positions of Filament Change and Printer Information menus swapped.
-* G26 enabled for Bilinear or Unified Bed levelling testing plus a custom menu
 
 The following stock functions have not been configured (because we cannot work out how)
 and probably won't work:
