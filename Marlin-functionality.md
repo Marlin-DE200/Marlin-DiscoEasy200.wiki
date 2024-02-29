@@ -73,6 +73,17 @@ It takes a little getting used to, but it is more sensible.
 The accuracy of the encoder has been improved - 
 values change one per step rather than 4 per step.
 
+The idle time before the screen reverts back from menus to the status screen
+has been increased from 15secs to 30secs.
+This is a balance between:
+
+* the time being short and reverting to the status screen 
+  when you look away for a few secs,
+  requiring you to navigate back to where you were previously; and
+* the time being so long that you cannot wait for reversion,
+  and need to scroll and click the back line several times
+  to get back to the status screen.
+
 There are also some community improvements to the status screen icons
 to provide a layer count and a countdown timer,
 that are planned to be ported in -
