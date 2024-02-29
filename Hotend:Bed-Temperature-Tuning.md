@@ -8,7 +8,7 @@ algorithms you can choose to control the temperature
 of the hotend (and of the bed if you have a heated bed):
 
 * [Bang-Bang](#bang-bang)
-* [PID (Proportional–Integral–Derivative)](#pid-proportional-integral-derivative)
+* [PID (Proportional–Integral–Derivative)](#pid-proportionalintegralderivative)
 * [MPC (Model Predictive Control)](#mpc-model-predictive-control)
 
 In addition this page covers:
