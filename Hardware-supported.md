@@ -44,6 +44,14 @@ hardware areas:
 * Alternative heads (Z122 and / or BLtouch)
 * Standard MKS Base wiring rather than the Dagoma non-standard approach
 * Experimental (for DE200) software features
+* Plus support for all other languages Marlin supports 
+  (though LCD screen functionality for Japanese and Cyrillic languages
+  hasn't been tested and may need tweaking).
+
+The configuration settings for these options have been taken
+from various Thingiverse things and Github repos
+that purport to support these modifications,
+however none of these configurations have been tested.
 
 Builds for these features (in combination with the standard features) 
 can be built by Github on demand by running the 
@@ -54,3 +62,8 @@ The configuration and automated build process for this version of Marlin
 has been designed to allow other hardware alternatives easily to be added.
 Please raise an issue if you have a hardware variant 
 that you would like to have supported.
+
+**DISCLAIMER:** Because testing these builds requires the correct hardware,
+these configurations have not been tested,
+and you should carefully test the additional functionality yourself 
+before deciding to use the build for production printing.
