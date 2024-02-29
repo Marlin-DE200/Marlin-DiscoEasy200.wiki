@@ -3,6 +3,13 @@ is having a stable temperature for the hotend,
 especially as filament is pushed through the hotend
 taking heat out in order to melt it.
 
+If you have an LCD, you can easily make a subjective assessment 
+of how good your current temperature control settings are
+by watching the temperature as the hotend heats and see:
+
+* Whether it goes over the target temperature before settling down;
+* How long it takes to stabilise after getting to (say) 5C less than the target temperature.
+
 The later versions of Marlin have three alternative
 algorithms you can choose to control the temperature
 of the hotend (and of the bed if you have a heated bed):
