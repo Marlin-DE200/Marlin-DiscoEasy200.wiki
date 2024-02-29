@@ -24,6 +24,16 @@ largely in the light of real experience by the author.
 
 The Release process will pre-build firmware for each (valid) combination of these options - and these can be downloaded from the Releases page.
 
+**DISCLAIMER:** Because testing these builds requires the correct hardware,
+the owner of this repo has only tested the Stock+LCD+White-Thermistor version of the firmware.
+Since the configurations are additive, 
+this does mean that all functionality available 
+for this specific configuration has been tested,
+however specific functionality for other options
+hasn't (yet) been tested,
+and you should carefully test it yourself before
+deciding to use the build for production printing.
+
 ## Community / 3rd Party options
 
 In addition, we have added alternative configurations in each of the major
