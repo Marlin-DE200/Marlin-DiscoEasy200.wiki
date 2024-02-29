@@ -196,7 +196,7 @@ Here are the results of actual PID Autotune measurements on this hotend:
 |1|30.0|11.8|0.180|0.091|0.103|From room temp
 |1|30.0|11.9|0.206|0.091|0.105|From warm
 |1|30.0|11.9|0.215|0.092|0.106|From hottish
-|1|30.0|11.9|0.215|0.092|0.106|From room temp
+|1|30.0|11.7|0.215|0.092|0.106|From room temp
 
 These are broadly similar to each other.
 
@@ -204,7 +204,7 @@ The numbers currently used in the build are based on the above and are:
 
 |M/c| Power | Block | Sensor | Ambient | Amb+Fan |
 |-|-|-|-|-|-|
-|Avg|30.0|11.9|0.215|0.092|0.106|
+|Final|30.0|11.7|0.215|0.092|0.106|
 
 #### Measurement machines
 If you add your own MPC Autotune measurements to this Wiki, 
