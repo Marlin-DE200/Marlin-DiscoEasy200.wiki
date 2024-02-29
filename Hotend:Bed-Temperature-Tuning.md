@@ -196,7 +196,7 @@ These are broadly similar to each other.
 The numbers currently used in the build are based on the above and are:
 
 |M/c| Power | Block | Sensor | Ambient | Amb+Fan |
-|-|-|-|-|-|-|-|
+|-|-|-|-|-|-|
 |Avg|30.0|11.9|0.215|0.092|0.106|
 
 #### Measurement machines
