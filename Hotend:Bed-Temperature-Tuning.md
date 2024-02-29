@@ -122,8 +122,10 @@ The numbers currently used in the build are based on the above and are:
 |64.3|12.6|81.8|
 
 #### Measurement machines
-If you add your own measurements to this Wiki, please use a unique M/c id and
-add the description of your machine below (Github User name is optional).
+If you add your own PID Autotune measurements to this Wiki, 
+please use a unique M/c id and
+add the description of your machine below 
+(Github User name is optional).
 
 |M/c|   User  | Description |
 |---|---------|-|
@@ -182,21 +184,26 @@ The Marlin stock MPC values are:
 
 Here are the results of actual PID Autotune measurements on this hotend:
 
-|M/c| Power | Block | Sensor | Ambient | Amb+Fan | Filam | 
+|M/c| Power | Block | Sensor | Ambient | Amb+Fan | Comments |
 |-|-|-|-|-|-|-|
+|1|30.0|11.8|0.180|0.091|0.103|From room temp
+|1|30.0|11.9|0.206|0.091|0.105|From warm
+|1|30.0|11.9|0.215|0.092|0.106|From hottish
+|1|30.0|11.9|0.215|0.092|0.106|From room temp
 
-These are broadly similar to each other but very different from the Dagoma ones,
-so it is expected that any values close to these should be substantially better
-than the Dagoma ones (which were guessed at before Autotune was available).
+These are broadly similar to each other.
 
 The numbers currently used in the build are based on the above and are:
 
-|M/c| Power | Block | Sensor | Ambient | Amb+Fan | Filam | 
+|M/c| Power | Block | Sensor | Ambient | Amb+Fan |
 |-|-|-|-|-|-|-|
+|Avg|30.0|11.9|0.215|0.092|0.106|
 
 #### Measurement machines
-If you add your own measurements to this Wiki, please use a unique M/c id and
-add the description of your machine below (Github User name is optional).
+If you add your own MPC Autotune measurements to this Wiki, 
+please use a unique M/c id and
+add the description of your machine below 
+(Github User name is optional).
 
 |M/c|   User  | Description |
 |---|---------|-|
@@ -244,6 +251,10 @@ PID values will not only vary based on the bed heater,
 but also on the bed material,
 so unless the entire heated bed is bought as a unit/kit,
 values will vary significantly.
+
+Dagoma have some Heated Bed PID values for the DiscoUltimate build,
+and these have been used as a starting point in these builds
+pending some real measurements.
 
 Fortunately there is a PID Autotune for Heated Beds
 (in addition to the hotend PID Autotune), 
