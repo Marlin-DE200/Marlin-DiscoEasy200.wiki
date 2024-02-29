@@ -56,6 +56,8 @@ manually triggered automated builds are available
 for all options in all the other languages supported
 as standard by Marlin.
 
+Cyrilic and / or Japanese 
+
 ## LCD improvements
 
 Aside from being the means of accessing other new functionality,
@@ -216,6 +218,7 @@ If you enable the `Action Command Prompt support` plugin then the following addi
 
 Experimental builds are also defined to enable one of the following advanced functions purely for evaluation:
 
+* BLtouch / TouchMI
 * Bilinear and unified bed levelling
 * Input shaping (to prevent "ringing" due to resonance)
 * S-curves (another way to reduce "ringing" by having smoother changes of direction)
@@ -234,86 +237,13 @@ and then to either:
   (e.g. see [Linear Advance](linear-advance); or
 * Provide the ability to build this in combination with other options as part of the automated build process.
 
-All these standard Dagoma options are built automatically.
+### BLtouch / TouchMi
 
-In addition, several selected community enhancements are also supported as options:
+BLtouch support is **PARTLY** enabled as standard, 
+however the position of the sensor is dependent on the bespoke head it is attached to,
+and so the support is unlikely to work out-of-the-box.
 
-* All other Marlin languages (mostly not tested - japanese / cyrilic language may need alternative fonts defining)
-* Z122 head
-* MKS standard pinouts (instead of the Dagoma special pinouts)
-* Heated Bed (from atelier3d-shop.fr)
-
-The configuration settings for these options have been taken
-from various Thingiverse things and Github repos
-that purport to support these modifications,
-however none of these configurations have been tested.
-
-Because the number of options is multiplicative,
-adding these options to automated builds would
-produce an unreasonable number of options.
-(Each language currently produces about 160 builds,
-so for the 3 languages we already produce almost 500 builds!!)
-
-However a build workflow is available on Github to build any option
-and you can then download the firmware Hex file from the Github Actions artifacts list.
-If you need help with this please open a Github issue.
-
-The stock Dagoma firmware was based on the beta version of Marlin available
-when the DiscoVery was first launched (v1.1.0 RC6),
-with substantial bespoke functionality added to support the Dagoma hardware functions.
-
-The builds in this repo are based on the very latest Marlin v2,
-allowing some of the more advanced functionality available in V2
-to be enabled providing more capabilities than the stock Dagoma firmware,
-though this is limited by the maximum firmware size supported by the motherboard.
-The additional functionality currently enabled includes:
-
-* Support for all Marlin languages
-* Probe Offset Wizard - alternative to the Dagoma App to set the z-offset -
-  [youtube video](https://www.youtube.com/watch?v=2gRfU26aTDs)
-* [Linear Advance](https://marlinfw.org/docs/features/lin_advance.html)
-  is enabled as standard with a factor of 0 (= off).
-  Changing the K value from the screen or using M900 K (and M500).
-
-There is still a lot of newer functionality available in Marlin v2
-that has not been enabled as standard due to lack of testing with the DE200,
-and the author would welcome users testing these options and
-submitting PRs (with before and after test evidence).
-
-In particular the following features are
-available as experimental features using the Single Build workflow,
-but not currently enabled for standard builds
-because they will need to be tested **and** tuned.
-
-* Bilinear bed-levelling rather than linear bed-levelling as this handles non-flat beds better
-  ([as recommended by Marlin](https://marlinfw.org/docs/features/auto_bed_leveling.html))
-* [Unified Bed Levelling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
-* [Input shaping](https://marlinfw.org/docs/features/input_shaping.html)
-* [S-Curve Acceleration](https://github.com/synthetos/TinyG/wiki/Jerk-Controlled-Motion-Explained)
-* [Model Predictive Temperature Control](https://marlinfw.org/docs/features/model_predictive_control.html)
-* [Junction deviation](https://www.reddit.com/r/3Dprinting/comments/dx8bdb/here_is_why_you_should_disable_junction_deviation/)
-
-The following advanced Marlin features are available for evaluation,
-but do not currently have even Single Build support
-
-* [Direct stepping](https://reprap.org/wiki/Direct_Stepping) / [Step Daemon](https://github.com/colinrgodsey/step-daemon)
-
-Memory usage does not appear to be a major issue at present.
-The largest current build is the experimental Unified Bed Levelling
-which comes in at c. 187k of a maximum 248KB.
-
-The implementation of this version has been designed to be flexible and to allow for both
-easy updating as new stock versions of Marlin are released, and
-additions of more configurations for publicly available mods such as bltouch.
-
-Discussions inc. feedback, Issues and Pull-Requests are all welcome,
-particularly where you have tested the improvements yourself,
-and the author is favourable to supporting
-any DE200 configuration using commonly available components
-other than already supported here.
-
-As an illustration of the information needed to support additional mods,
-the reasons that e.g. bltouch has not been included are:
+The reasons that e.g. bltouch is not supported are:
 
 * bltouch connection pins are not standardised
 * bltouch mounting positions are not standardised - and so the nozzle-offsets are unknown
@@ -321,77 +251,48 @@ the reasons that e.g. bltouch has not been included are:
   can be used as the basis for configuration, the closest being a Z122 head + bltouch that does
   not have matching firmware or the nozzle-offsets defined
 
-### DISCLAIMER
+However, making it work by downloading the code, 
+adding the options to the `configuration.h` file
+and compiling it using PlatformIO should be fairly easy. 
 
-At present this is Work in Progress.
-Most versions are untested and,
-whilst the author has made reasonable efforts to configure it correctly,
-***you use these versions at your own risk***.
+### Bilinear bed-levelling 
 
-### Marlin-by-Dagoma vs stock Marlin
+The standard Linear Bed Levelling is great for build plates that are genuinely flat,
+and compensates very well for the bed itself not being parallel to the X or Y axes,
+however if your bed has curves rather than being genuinely flat, 
+Bilinear or Unified bed-levelling will give a better result.
 
-A comparison of the Marlin-by-Dagoma stock firmware
-(which claims to be (based on) 1.1.0 RC6)
-against stock Marlin 1.1.0 RC6 suggests that it was indeed based on this release,
-but it was ***VERY*** heavily modified by Dagoma
-(probably to add functionality that simply didn't exist at the time).
+[Marlin recommends](https://marlinfw.org/docs/features/auto_bed_leveling.html) 
+that Bilinear bed-levelling is used, 
+and in theory this is a superset of Linear levelling 
+and should give the same or better results in all cases.
+If experiences with the experimental build show this to be true
+then the standard build may switch to Bilinear bed-levelling as standard
+at some future point.
 
-To analyse each of these changes made by Dagoma
-and see whether they were included in later versions of Marlin,
-and if so whether they are compatible,
-would be a task of massive proportions -
-so to create these versions of Marlin-for-DiscoEasy200 firmware
-I have assumed that later versions of stock Marlin will work on the DE200
-without modification.
+### [Unified Bed Levelling](https://marlinfw.org/docs/features/unified_bed_leveling.html)
+### [Input shaping](https://marlinfw.org/docs/features/input_shaping.html)
+### [S-Curve Acceleration](https://github.com/synthetos/TinyG/wiki/Jerk-Controlled-Motion-Explained)
+### [Model Predictive Temperature Control](https://marlinfw.org/docs/features/model_predictive_control.html)
+### [Junction deviation](https://www.reddit.com/r/3Dprinting/comments/dx8bdb/here_is_why_you_should_disable_junction_deviation/)
 
-The availability of other people's later versions
-of stock Marlin for DE200 suggests that it will work fine,
-and anecdotal evidence suggests that
-the print quality will be significantly better,
-presumably due to numerous bugs having been fixed in base Marlin
-which were never fixed in Marlin-by-Dagoma.
+### Direct stepping
+Direct stepping is a completely different way of sending instructions to the printer from normal Gcode,
+and requires a different set of host software.
 
-Therefore as starting point,
-we have carefully configured stock Marlin v2.1.x
-to have the same configuration settings as the Marlin-by-Dagoma 1.1.0 RC6,
-leaving all newer Marlin configuration settings at default.
-This delivers all newer functionality that is enabled by default
-in Marlin.
+You can read more about this on the [Reprap site](https://reprap.org/wiki/Direct_Stepping)
+and read about host support software called [Step Daemon here](https://github.com/colinrgodsey/step-daemon)
 
-In addition, where optional (typically minor) functionality looks like it might be beneficial,
-we have enabled that too.
+### Klipper Support
 
+I know nothing about Klipper and 
+whether / how it might be supported by a Marlin build,
+but if it is possible it would be great to add this at a later date.
 
-### Detailed functional changes from Dagoma stock firmware
+## Discussions, Issues, Changes and Support
 
-This is unlikely to be a definitive list -
-please add to it when you spot something that is different.
-
-
-The following stock functions have not been configured (because we cannot work out how)
-and probably won't work:
-
-* Use of Y end-stop switch to pause the print
-
-If anyone knows or can work out how to make these work, please let us know.
-
-### Untested versions
-
-I created this site because I wanted an up-to-date version of Marlin
-for my specific DE200 configuration stock+LCD+english),
-and the firmware for this version has been tested.
-
-However unless I get reports for other versions working OK,
-I cannot say for certainty that they will work.
-
-In most cases, due to the close simularities,
-these other versions should work just fine,
-however based on intuition I do wonder whether the following problems
-might need to be addressed (feedback requested):
-
-* For trapezoidal Z-screws do we need to keep the Z-steppers energised to prevent the head from descending?
-  (By default, z-steppers are de-energised automatically in certain circumstances.)
-  In the stock Dagoma firmware for trapezoidal screws, the z-steppers are de-energised in
-  exactly the same way as for non-trapezoidal screws, so it should be ok.
-  However, if not the fix is not difficult - so let me know.
-
+Discussions inc. feedback, Issues and Pull-Requests are all welcome,
+particularly where you have tested the improvements yourself,
+and the author is favourable to supporting
+any DE200 configuration using commonly available components
+other than already supported here.
