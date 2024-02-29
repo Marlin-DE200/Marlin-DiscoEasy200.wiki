@@ -2,18 +2,18 @@ This page describes the major and minor ways
 that the functionality of our builds is different
 from the stock Dagoma firmware.
 
-* General bug fixes
-* Language support
-* LCD improvements
-* Probe Offset Wizard (similar to the Dagoma App offset function)
-* Linear Advance (improves the thickness of lines during changes of speed)
-* Some small speed improvements
-* More accurate Bed Levelling (and a Probe accuracy assessment)
-* Improved filament changing
-* Host action commands 
+* [General bug fixes](#general-bug-fixes)
+* [Language support](#language-support)
+* [LCD improvements](#lcd-improvements)
+* [Probe Offset Wizard](#probe-offset-wizard) (similar to the Dagoma App offset function)
+* [Linear Advance](#linear-advance)
+* Some [small speed improvements](#small-speed-improvements)
+* [Alternative Bed Levelling](#alternative-bed-levelling) (and a Probe accuracy assessment)
+* [Improved filament changing](#improved-filament-changing)
+* [Host action commands ](#host-action-commands)
   (allowing e.g. Octoprint to provide some functionality 
   on DE200s without a screen that would otherwise be unavailable)
-* Support in experimental builds for:
+* Support in [experimental builds](#experimental-builds) for:
   * Bilinear and unified bed levelling
   * Input shaping (to prevent "ringing" due to resonance)
   * S-curves (another way to reduce "ringing" by having smoother changes of direction)
@@ -22,7 +22,7 @@ from the stock Dagoma firmware.
   * Anti-Backlash support and associated autotuning
   * Adaptive Smoothing (another way of reducing ringing on diagonal moves)
 
-## General
+## General bug fixes
 
 Leaving aside improved functionality,
 the Dagoma version is based on Marlin 1.1.0 RC6
@@ -136,13 +136,15 @@ or using [`M900` Gcode command](https://marlinfw.org/docs/gcode/M900.html).
 Once we have some real-life experience of Linear Advance,
 we will post some recommended settings.
 
-## Some small speed improvements
+## Small speed improvements
+
+A few tweaks have been made for small speed improvements:
 
 * Faster maximum z-speed
 * Faster boot - shorter splash screen
 * Faster temperature stabilisation window
 
-## More accurate Bed Levelling (and a Probe accuracy assessment)
+## Alternative Bed Levelling
 
 The Linear Bed Levelling function from stock Dagoma firmware is retained
 for non-experimental builds because the stock bed seems to retain its flatness,
