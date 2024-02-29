@@ -170,29 +170,69 @@ To be written.
 
 ## Host action commands 
 
-Host action commands
-  (allowing e.g. Octoprint to provide some functionality 
-  on DE200s without a screen that would otherwise be unavailable)
-## Support in experimental builds for:
-  * Bilinear and unified bed levelling
-  * Input shaping (to prevent "ringing" due to resonance)
-  * S-curves (another way to reduce "ringing" by having smoother changes of direction)
-  * MPC (improved hotend temperature control) and associated autotuning
-  * Junction Deviation (another way of reducing issues due to instantaneous changes of direction on sharp corners)
-  * Anti-Backlash support and associated autotuning
-  * Adaptive Smoothing (another way of reducing ringing on diagonal moves)
+`Host action commands` are a means for the firmware 
+to notify a USB host (e.g. Octoprint or similar) 
+that something has happened,
+so that the host can prompt the user 
+or take some kind of automated action.
+It is most useful when your DiscoEasy 
+doesn't have an LCD screen,
+but it still works if you do have an LCD screen.
 
+Support for Host Action commands is built into Octoprint as standard.
 
-The stock Marlin has moved on a massive amount 
-since Dagoma took a copy to use for the original
-Discovery machine,
-so some minor configurations were not possible
+The following responses can be sent from Marlin to the host
+(and those handled by Octoprint are starred):
 
-* Arc support (G2/G3)
+| Response | Description |
+|-|-|
+| //action:start | Tell the host to start the currently selected print job. |
+| //action:pause | Tell the host to pause the print job. |
+| //action:resume | Tell the host to resume the print job. |
+| //action:disconnect | Tell the host to disconnect from the printer. |
+| //action:cancel | Tell the host to abort the current job. |
+| //action:out_of_filament T<extruder_id> | Tell the host that an extruder's filament is out or jammed. Host should issue a pause and can offer better help to the user. For backwards-compatibility it should be followed by the pause action.
+| //action:paused | Tell the host that a printer-controlled print job was paused. |
+| //action:resumed | Tell the host that a printer-controlled print job was resumed. |
+| //action:probe_rewipe | Display a "G29 Probing Retrying" alert. |
+| //action:probe_failed | Cancel the print job and display a "G29 Probing Failed" alert. |
+| //action:sd_inserted | The SD card was inserted. Hosts should update internal state as needed. |
+| //action:sd_ejected | The SD card was ejected. Hosts should update internal state as needed. |
+| //action:sd_updated | The SD card was updated. Hosts should update internal state as needed. |
 
-The configuration settings for these options have been taken
-directly from the Dagoma soure code and should work,
-however the author has only tested the stock+LCD+White Thermistor version.
+In addition, by using [`M1181`](https://marlinfw.org/docs/gcode/M118.html) in your Gcode,
+your slicer can send any text to the host that can be for information or for action response.
+If you enable the `Action Command Prompt support` plugin then the following additional commands are supported:
+
+| Response | Description |
+|-|-|
+| //action:prompt_begin <message> | Starts the definition of a prompt dialog. <message> is the message to display to the user. Will be ignored if a dialog is already defined. |
+| //action:prompt_choice <text> | Defines a choice with the associated <text>. Will be ignored if no dialog has been defined yet. |
+| //action:prompt_button <text> | Same as prompt_choice. |
+| //action:prompt_show | Tells OctoPrint that the dialog is now fully defined and to prompt the user. Will be ignored if no dialog is defined yet. |
+| //action:prompt_end | Tells OctoPrint that the dialog should now be closed (e.g. the user made the choice on the printer directly instead of through OctoPrint). Will be ignored if no dialog is defined yet. |
+
+## Experimental builds
+
+Experimental builds are also defined to enable one of the following advanced functions purely for evaluation:
+
+* Bilinear and unified bed levelling
+* Input shaping (to prevent "ringing" due to resonance)
+* S-curves (another way to reduce "ringing" by having smoother changes of direction)
+* MPC (improved hotend temperature control) and associated autotuning
+* Junction Deviation (another way of reducing issues due to instantaneous changes of direction on sharp corners)
+* Anti-Backlash support and associated autotuning
+* Adaptive Smoothing (another way of reducing ringing on diagonal moves)
+
+Builds for each of these are automatically generated for the stock DE200+LCD but any one of these can be included in any manually initiated build workflow.
+
+The intention here is to evaluate how well these perform on the DE200 and to tweak settings,
+and then to either:
+
+* Enable this functionality as standard for all builds 
+  **providing** that the impact on quality is always either neutral or positive and never negative
+  (e.g. see [Linear Advance](linear-advance); or
+* Provide the ability to build this in combination with other options as part of the automated build process.
 
 All these standard Dagoma options are built automatically.
 
