@@ -7,9 +7,14 @@ The later versions of Marlin have three alternative
 algorithms you can choose to control the temperature
 of the hotend (and of the bed if you have a heated bed):
 
-* Bang-Bang
-* PID (Proportional–Integral–Derivative)
-* MPC (Model Predictive Control)
+* [Bang-Bang](#bang-bang)
+* [PID (Proportional–Integral–Derivative)](#pid-proportional-integral-derivative)
+* [MPC (Model Predictive Control)](#mpc-model-predictive-control)
+
+In addition this page covers:
+
+* [Initial temperature stability](#initial-temperature-stability)
+* [PID for Heated beds](#pid-for-heated-beds)
 
 ## Bang-Bang
 
@@ -225,7 +230,7 @@ the Residency Time has been reduced from 15s to 10s.
 
 There may be scope for further improvements in the future.
 
-## Heated Beds
+## PID for Heated Beds
 
 Heated beds only support Bang-Bang and PID algorithms
 (because there is no need to predict heat used to melt filament).
