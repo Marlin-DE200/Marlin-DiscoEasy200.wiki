@@ -1,7 +1,7 @@
 This page lists the hardware features that are supported by our builds:
 
 * [Dagoma Standard options](#dagoma-standard-options)
-* [Community / Third Party Options](#community-third-party-options)
+* [Community / Third Party Options](#community--3rd-party-options)
 
 ## Dagoma standard options
 
