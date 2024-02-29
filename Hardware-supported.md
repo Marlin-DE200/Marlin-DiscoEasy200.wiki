@@ -1,3 +1,8 @@
+This page lists the hardware features that are supported by our builds:
+
+* [Dagoma Standard options](#dagoma-standard-options)
+* [Community / Third Party Options](#community-third-party-options)
+
 ## Dagoma standard options
 
 Marlin-DE200/Marlin-DiscoEasy200 has been configured to support 
@@ -17,6 +22,8 @@ were Dagoma's own settings as defined in
 Only a few changes to these settings have been made, 
 largely in the light of real experience by the author.
 
+The Release process will pre-build firmware for each (valid) combination of these options - and these can be downloaded from the Releases page.
+
 ## Community / 3rd Party options
 
 In addition, we have added alternative configurations in each of the major
@@ -26,6 +33,14 @@ hardware areas:
 * Alternative extruders (MX2)
 * Alternative heads (Z122 and / or BLtouch)
 * Standard MKS Base wiring rather than the Dagoma non-standard approach
+* Experimental (for DE200) software features
 
-The configuration and automated build for this version of Marlin
+Builds for these features (in combination with the standard features) 
+can be built by Github on demand by running the 
+`Build Firmware - Single Variant (build_single)` workflow 
+and selecting from the dropdown lists provided.
+
+The configuration and automated build process for this version of Marlin
 has been designed to allow other hardware alternatives easily to be added.
+Please raise an issue if you have a hardware variant 
+that you would like to have supported.
