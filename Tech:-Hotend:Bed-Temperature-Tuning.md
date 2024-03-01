@@ -18,6 +18,13 @@ of the hotend (and of the bed if you have a heated bed):
 * [PID (Proportional–Integral–Derivative)](#pid-proportionalintegralderivative)
 * [MPC (Model Predictive Control)](#mpc-model-predictive-control)
 
+Because MPC has been shown in practice to result 
+in better (and faster) temperature stability,
+this is now standard in all our firmware variants. 
+You can, however, select PID as an experimental variant
+in manually initiated builds
+in order to revert to PID for hotend temperature control.
+
 In addition this page covers:
 
 * [Initial temperature stability](#initial-temperature-stability)
