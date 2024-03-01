@@ -146,7 +146,7 @@ that decides how to move the head and extrude filament,
 responding to the change of temperature caused by extrusion
 only **after** such a change happens. 
 
-Model Predictive Temperature Control
+[Model Predictive Temperature Control](https://marlinfw.org/docs/features/model_predictive_control.html)
 is an alternative algorithm 
 that runs as an integral part of the "planner" process,
 and which tries to predict **and compensate in advance**
