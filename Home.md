@@ -16,3 +16,4 @@ This WIKI is intended to be the place to document:
 * The details of the options available - the Hardware options supported, the Software options supported
 * How this flexibility has been created technically
 * How to **safely** be the first to test a specific variant
+* Your experiences, so that others can have an easier learning curve.
