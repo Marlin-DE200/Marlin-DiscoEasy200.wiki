@@ -68,16 +68,15 @@ a lot of time-consuming experimentation.
 However, in more recent versions of Marlin, 
 PID autotuning allows these three constants to be calculated
 as a result of an automated and repeated cycle of heating and cooling.
-This PID Autotuning support is included as standard in our builds, 
+This PID Autotuning support is included as standard in our PID experimental builds, 
 and it can be run either from the Marlin LCD menus
 (`Configuration`/`Advanced Settings`/`Temperature`) 
+
 or using the [`M303` Gcode command](https://marlinfw.org/docs/gcode/M303.html).
 
-The resulting values are then available to be used,
-and if you save the values to EEPROM they become permanent.
-
-They can also be used in the Marlin configuration files
-as the defaults, replacing the Dagoma defaults.
+For the stock Dagoma E3D v6 hotend, we have run these calibrations multiple times
+(as shown below) and these values are included in the standard PID experimental builds
+(replacing the Dagoma stock values).
 
 ### PID values for Dagoma stock hotend (E3D v6, 1.75mm)
 
@@ -187,7 +186,8 @@ Dagoma have not provided values for these.
 
 Fortunately, Marlin also has an MPC Autotune 
 that can be used to assess these values tweak the firmware defaults. 
-Here are the similar results from this testing.
+Here are the similar results from this testing,
+with these values used in the standard MPC firmware builds.
 
 ### MPC values for Dagoma stock hotend (E3D v6, 1.75mm)
 
